@@ -217,6 +217,20 @@
     }
   }
 
+  var waBox = $("#contact-whatsapp");
+  if (waBox) {
+    if (links.whatsapp) {
+      var waDigits = links.whatsapp.replace(/\D/g, "");
+      var waLabel = "+" + waDigits.slice(0, 2) + " " + waDigits.slice(2, 4) + " " + waDigits.slice(4, 7) + " " + waDigits.slice(7);
+      waBox.innerHTML =
+        '<span class="contact-label">WhatsApp</span> ' +
+        '<a class="email-link" href="' + esc(links.whatsapp) + '" target="_blank" rel="noopener noreferrer">' + esc(waLabel) +
+        '<span class="sr-only"> (opens in a new tab)</span></a>';
+    } else {
+      waBox.remove();
+    }
+  }
+
   var linkItems = [];
   if (links.linkedin) linkItems.push(["LinkedIn", links.linkedin]);
   if (links.github) linkItems.push(["GitHub", links.github]);

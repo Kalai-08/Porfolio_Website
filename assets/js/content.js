@@ -49,6 +49,8 @@ window.PORTFOLIO = {
     github: "https://github.com/Kalai-08",
     linkedin: "https://www.linkedin.com/in/kalaiblazer",
     email: "kalaiblazer14@gmail.com",
+    // WhatsApp chat link (wa.me, international format without "+" or leading 0).
+    whatsapp: "https://wa.me/94778435612",
     // Path or URL to a public CV, e.g. "assets/Jeyaganesh-Kalaippiriyan-CV.pdf".
     // Left empty on purpose: your current CV includes your phone number
     // and street address. Add a public version here when ready.

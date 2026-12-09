@@ -679,3 +679,6 @@ main:focus { outline: none; }
   .site-header, .hero-actions, .theme-toggle, .copy-btn { display: none !important; }
   .section, .hero { border: 0; padding-block: 1.5rem; }
 }
+
+.contact-whatsapp { margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.contact-label { color: var(--muted); font-weight: 600; }
