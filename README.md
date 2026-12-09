@@ -1,93 +1,65 @@
-# Kalai-08 portfolio
+# Jeyaganesh Kalaippiriyan — Portfolio
 
-Personal portfolio of **Jeyaganesh Kalaippiriyan** ([@Kalai-08](https://github.com/Kalai-08)).
-One page, with About, Projects, Skills, Experience and Contact sections, plus a light/dark theme toggle.
+A personal portfolio website for **Jeyaganesh Kalaippiriyan (Kalai-08)**, a Computer Science and Engineering undergraduate at the University of Moratuwa. The site introduces me, highlights selected projects and technical skills, and provides ways to get in touch.
 
-## Why this stack
+## About the site
 
-Plain HTML, CSS and JavaScript, with **no framework and no dependencies**:
+The portfolio is a responsive, single-page website built with plain HTML, CSS, and JavaScript. It includes a light/dark theme toggle and project technology icons, and is designed to work as a static site without a backend or external runtime dependencies.
 
-- It's the simplest setup that does the job. There's nothing to install, update or break, and it runs on GitHub Pages as-is.
-- All content lives in **one file** (`assets/js/content.js`), so updating the site never means touching the layout code.
-- The fonts are self-hosted, so the site makes no third-party requests and loads quickly.
-- Node.js (18+) is only used for the optional helper scripts: local server, content check and build.
+### Sections
+
+- **About** — background and current focus
+- **Projects** — selected individual and team work, technologies, contributions, and available links
+- **Skills** — programming languages, frameworks, databases, and tools
+- **Experience and education** — experience, education, achievements, and certifications
+- **Contact** — email and professional links
+
+## Technology
+
+- HTML, CSS, and vanilla JavaScript
+- Self-hosted Archivo and IBM Plex Sans fonts
+- No framework or third-party runtime dependencies
+- Node.js 18+ helper scripts for local development, checks, and building
+
+## Preview locally
+
+```bash
+npm run dev
+```
+
+Then open [http://localhost:5173](http://localhost:5173). No `npm install` is required. Alternatively, open `index.html` directly or serve the project with another static server.
+
+## Build and checks
+
+```bash
+npm run check
+npm run build
+npm run preview
+```
+
+The build outputs the deployable static site to `dist/`. `npm run check:links` additionally checks project and profile URLs online and requires an internet connection.
+
+## Deployment
+
+This is a static website and can be hosted on GitHub Pages, Vercel, Netlify, or another static hosting service. For a production build, run `npm run build` and publish the contents of `dist/`. On Vercel or Netlify, use `npm run build` as the build command and `dist` as the output directory.
 
 ## Project structure
 
-```
+```text
 .
-├── index.html               Page structure, metadata, navigation
+├── index.html
 ├── assets/
-│   ├── js/content.js        ← YOUR CONTENT: name, bio, links, projects, skills, CV
-│   ├── js/icons.js          Skill icons (Simple Icons, CC0); add an entry to give a new skill an icon
-│   ├── js/main.js           Renders content, mobile menu, theme toggle, copy email
-│   ├── css/styles.css       All styles; colours are CSS variables at the top
-│   ├── img/                 Profile photo (jpg + webp), favicon, social preview image
-│   └── fonts/               Archivo + IBM Plex Sans (SIL Open Font License)
-├── scripts/
-│   ├── serve.mjs            Zero-dependency local server
-│   ├── check.mjs            Content checks (placeholders, URLs, missing files)
-│   ├── build.mjs            Builds dist/ for deployment
-│   └── load-content.mjs     Helper used by check and build
-├── CHECKLIST.md             Details still to confirm or fill in
+│   ├── css/           Styles and theme
+│   ├── fonts/         Self-hosted fonts
+│   ├── img/           Profile and site images
+│   └── js/            Portfolio content, rendering, and icons
+├── scripts/           Local server, checks, and build helpers
+├── CHECKLIST.md
 └── package.json
 ```
 
-## Run it locally
+## Contact
 
-```bash
-npm run dev          # http://localhost:5173
-```
-
-No `npm install` is needed. You can also just double-click `index.html`, or run `python3 -m http.server`.
-
-## Edit the content
-
-Open `assets/js/content.js`. Each part is commented.
-
-- **Profile:** `profile.name`, `title`, `intro`, `about` paragraphs, `currentFocus`, `location`.
-- **Links:** `links.email`, `links.linkedin`, `links.github`, `links.resume`. Set any of them to `""` to hide it everywhere.
-- **Projects:** each entry has `show`, `name`, `context`, `status`, `summary`, `built` (your own contributions), `tags` and `links` (`source`, `demo`, `demoLabel`, `demoNote`). Set `show: false` to hide a project without deleting it.
-- **Skills, education, experience, achievements, certifications, languages:** simple lists.
-- **Photo:** replace the JPG and WebP files in `assets/img/` with 4:5 images (480×600 and 360×450). Clear `profile.photo.jpg` in `content.js` to fall back to an initials placeholder.
-- **Colours:** change the variables at the top of `assets/css/styles.css`. The light theme is in `:root`, the dark theme in `[data-theme="dark"]` and the media query below it.
-- **Resume:** put a public CV at `assets/docs/your-cv.pdf` and set `links.resume: "assets/docs/your-cv.pdf"`. The build copies `assets/docs/` automatically. Leave out your phone number and street address in the public version.
-
-## Test
-
-```bash
-npm run check         # same as `npm test`
-npm run check:links   # also opens every URL online (needs internet; free hosts may take ~60 s to wake)
-```
-
-The check fails if a placeholder such as `[ADD …]` would appear on the site, if a project link isn't `https://`, or if a referenced image is missing. It also warns about hidden projects and empty optional fields.
-
-Manual checks worth doing before going live:
-
-1. Press Tab from the top of the page. The skip link appears first, and every link and button shows a visible focus ring.
-2. Narrow the window to phone width. The menu becomes a "Menu" button, Escape closes it, and nothing scrolls sideways.
-3. Toggle the theme and reload. Your choice is remembered.
-
-## Build
-
-```bash
-npm run build         # writes dist/
-npm run preview       # serves dist/ at http://localhost:5173
-```
-
-`dist/index.html` has the CSS and JS inlined. If `site.url` is set in `content.js`, the build makes the social-preview image and canonical URL absolute.
-
-## Deploy (only when you're ready)
-
-**GitHub Pages: user site (`https://kalai-08.github.io`)**
-
-1. Create a repository named `Kalai-08.github.io`.
-2. Set `site.url: "https://kalai-08.github.io"` in `content.js`, then run `npm run build`.
-3. Push the **contents of `dist/`** to the repository's `main` branch. Alternatively, push the whole project and use a GitHub Actions workflow that runs `npm run build` and uploads `dist/`.
-4. In the repository, go to *Settings → Pages → Source* and choose the `main` branch, root folder.
-
-**Vercel or Netlify**
-
-Import the repository. Set the build command to `npm run build` and the output directory to `dist`. No environment variables are needed.
-
-The site has no backend and no secrets. The contact section uses a plain `mailto:` link, so there's no form service to configure.
+- GitHub: [@Kalai-08](https://github.com/Kalai-08)
+- LinkedIn: [kalaiblazer](https://www.linkedin.com/in/kalaiblazer)
+- Email: [kalaiblazer14@gmail.com](mailto:kalaiblazer14@gmail.com)
