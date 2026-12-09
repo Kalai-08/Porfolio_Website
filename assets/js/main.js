@@ -33,6 +33,7 @@
   var p = data.profile || {};
   var links = data.links || {};
   var skillIcons = window.SKILL_ICONS || {};
+  var tagAliases = { "React": "React.js", "Express": "Express.js" };
 
   /* ── Simple text bindings ─────────────────────────────── */
   document.querySelectorAll("[data-bind]").forEach(function (el) {
@@ -115,7 +116,7 @@
             : "") +
           (pr.tags && pr.tags.length
             ? '<ul class="tags" aria-label="Technologies used">' +
-              pr.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
+              pr.tags.map(function (t) { return "<li>" + skillIcon(tagAliases[t] || t) + "<span>" + esc(t) + "</span></li>"; }).join("") +
               "</ul>"
             : "") +
           (linkHtml.length

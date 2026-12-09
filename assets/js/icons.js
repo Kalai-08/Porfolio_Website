@@ -33,5 +33,9 @@ window.SKILL_ICONS = {
   "Canva": { stroke: "m12 19-7 2 2-7L17 4a2.1 2.1 0 0 1 3 3L12 19Z M7 14l5 5 M15 6l3 3" },
   "Problem solving": { stroke: "M9 3H5v4a3 3 0 0 0 0 6v3h4a3 3 0 0 1 6 0v-3h4v-4h-1a3 3 0 0 1 0-6h-3V2h-4v1a3 3 0 0 1-2 0Z" },
   "Authentication and access control": { stroke: "M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3" },
-  "API security": { stroke: "M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z M9 12l2 2 4-4" }
+  "API security": { stroke: "M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z M9 12l2 2 4-4" },
+  "Alembic": { stroke: "M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7 M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" },
+  "GitHub Actions": { stroke: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M10 8.5v7l5.5-3.5-5.5-3.5Z" },
+  "VHDL": { stroke: "M9 3h6v2h2v2h2v10h-2v2h-2v2H9v-2H7v-2H5V7h2V5h2V3Z M9.5 9.5l2.5 5 2.5-5" },
+  "FPGA": { stroke: "M7 7h10v10H7z M10 10h4v4h-4z M10 3v4 M14 3v4 M10 17v4 M14 17v4 M3 10h4 M3 14h4 M17 10h4 M17 14h4" }
 };
