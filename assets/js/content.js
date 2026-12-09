@@ -14,7 +14,7 @@ window.PORTFOLIO = {
   site: {
     // The public address once deployed, e.g. "https://kalai-08.github.io".
     // Used for social-sharing previews. Leave "" until you deploy.
-    url: "",
+    url: "https://kalai-08.github.io",
   },
 
   profile: {
