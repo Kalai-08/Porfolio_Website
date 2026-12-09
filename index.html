@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jeyaganesh Kalaippiriyan | Computer Science and Engineering undergraduate</title>
+  <meta name="description" content="Portfolio of Jeyaganesh Kalaippiriyan (Kalai-08), a Computer Science and Engineering undergraduate at the University of Moratuwa: projects, skills and contact details.">
+  <meta name="author" content="Jeyaganesh Kalaippiriyan">
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1524" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Social sharing. After deploying, make og:image and og:url absolute (see README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jeyaganesh Kalaippiriyan | Portfolio">
+  <meta property="og:description" content="Computer Science and Engineering undergraduate at the University of Moratuwa. Selected projects, skills and contact details.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image:alt" content="Portrait of Jeyaganesh Kalaippiriyan with his name and title.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Apply the saved theme before first paint to avoid a flash. -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Kalai-08, back to top">
+        <span class="wordmark-mark" aria-hidden="true">JK</span>
+        <span class="wordmark-text" data-bind="shortName">Kalai-08</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="nav-github"><a href="https://github.com/Kalai-08" target="_blank" rel="noopener noreferrer">View GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+        </ul>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="hero-greeting">Hi, I'm</p>
+          <h1 class="hero-name" id="hero-name" data-bind="name">Jeyaganesh Kalaippiriyan</h1>
+          <p class="hero-role"><span data-bind="title"></span> at the <span data-bind="organisation"></span>.</p>
+          <p class="hero-intro" data-bind="intro"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore my projects</a>
+            <a class="btn btn-secondary" href="#contact">Contact me</a>
+          </div>
+          <p class="hero-meta">
+            <a class="text-link" href="https://github.com/Kalai-08" target="_blank" rel="noopener noreferrer">GitHub profile<span class="sr-only"> (opens in a new tab)</span></a>
+            <span class="hero-location" data-bind="location"></span>
+          </p>
+        </div>
+        <figure class="hero-photo" id="hero-photo"></figure>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <h2 class="section-title" id="about-title">About</h2>
+        <div class="about-body" id="about-body"></div>
+        <aside class="about-facts" aria-label="Quick facts" id="about-facts"></aside>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="projects-title">Projects</h2>
+          <p class="section-lede">Selected work. Team projects say so, and each entry lists only the parts I built.</p>
+        </div>
+        <ol class="project-list" id="project-list"></ol>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="skills-title">Skills</h2>
+          <p class="section-lede">Tools I have used in coursework and projects.</p>
+        </div>
+        <dl class="skill-groups" id="skill-groups"></dl>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title" id="experience-title">Experience and education</h2>
+        </div>
+        <div class="cv-grid">
+          <div class="cv-col">
+            <h3 class="cv-heading">Experience and leadership</h3>
+            <ul class="cv-list" id="experience-list"></ul>
+          </div>
+          <div class="cv-col">
+            <h3 class="cv-heading">Education</h3>
+            <ul class="cv-list" id="education-list"></ul>
+          </div>
+          <div class="cv-col">
+            <h3 class="cv-heading">Achievements</h3>
+            <ul class="plain-list" id="achievement-list"></ul>
+          </div>
+          <div class="cv-col">
+            <h3 class="cv-heading">Certifications</h3>
+            <ul class="plain-list" id="certification-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <h2 class="section-title" id="contact-title">Contact</h2>
+        <p class="contact-lede">Interested in collaborating or discussing an opportunity? Feel free to contact me.</p>
+        <div class="contact-email" id="contact-email"></div>
+        <ul class="contact-links" id="contact-links"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>&copy; <span id="year">2026</span> <span data-bind="name">Jeyaganesh Kalaippiriyan</span></p>
+      <ul class="footer-links" id="footer-links"></ul>
+      <a class="text-link" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This site needs JavaScript to show its content. You can still reach me on GitHub: https://github.com/Kalai-08</p>
+  </noscript>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
