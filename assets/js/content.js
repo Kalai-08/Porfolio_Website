@@ -37,9 +37,9 @@ window.PORTFOLIO = {
       "Building ForecastIQ with a teammate: a demand-forecasting web app for small shops (FastAPI, PostgreSQL, scikit-learn).",
     photo: {
       jpg: "assets/img/profile-480.jpg",
-      jpgSmall: "assets/img/profile-320.jpg",
+      jpgSmall: "assets/img/profile-360.jpg",
       webp: "assets/img/profile-480.webp",
-      webpSmall: "assets/img/profile-320.webp",
+      webpSmall: "assets/img/profile-360.webp",
       alt: "Portrait of Jeyaganesh Kalaippiriyan.",
       caption: "",
     },

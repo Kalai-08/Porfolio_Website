@@ -11,12 +11,14 @@ const data = await loadContent();
 let html = await readFile("index.html", "utf8");
 const css = await readFile("assets/css/styles.css", "utf8");
 const content = await readFile("assets/js/content.js", "utf8");
+const icons = await readFile("assets/js/icons.js", "utf8");
 const main = await readFile("assets/js/main.js", "utf8");
 
 const safeScript = (s) => s.replace(/<\/script/gi, "<\\/script");
 html = html
   .replace('<link rel="stylesheet" href="assets/css/styles.css">', () => `<style>\n${css.replace(/\.\.\/fonts\//g, "assets/fonts/")}\n</style>`)
   .replace('<script src="assets/js/content.js"></script>', () => `<script>\n${safeScript(content)}\n</script>`)
+  .replace('<script src="assets/js/icons.js"></script>', () => `<script>\n${safeScript(icons)}\n</script>`)
   .replace('<script src="assets/js/main.js"></script>', () => `<script>\n${safeScript(main)}\n</script>`);
 
 const site = (data.site?.url || "").replace(/\/$/, "");

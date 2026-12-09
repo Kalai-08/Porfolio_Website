@@ -32,6 +32,7 @@
 
   var p = data.profile || {};
   var links = data.links || {};
+  var skillIcons = window.SKILL_ICONS || {};
 
   /* ── Simple text bindings ─────────────────────────────── */
   document.querySelectorAll("[data-bind]").forEach(function (el) {
@@ -51,10 +52,10 @@
       fig.innerHTML =
         "<picture>" +
         (p.photo.webp
-          ? '<source type="image/webp" srcset="' + esc(p.photo.webpSmall || p.photo.webp) + " 320w, " + esc(p.photo.webp) + ' 480w" sizes="(min-width: 900px) 288px, 240px">'
+          ? '<source type="image/webp" srcset="' + esc(p.photo.webpSmall || p.photo.webp) + " 360w, " + esc(p.photo.webp) + ' 480w" sizes="(min-width: 900px) 320px, 288px">'
           : "") +
-        '<img src="' + esc(p.photo.jpg) + '" srcset="' + esc(p.photo.jpgSmall || p.photo.jpg) + " 320w, " + esc(p.photo.jpg) +
-        ' 480w" sizes="(min-width: 900px) 288px, 240px" width="480" height="480" alt="' + esc(p.photo.alt) + '" fetchpriority="high">' +
+        '<img src="' + esc(p.photo.jpg) + '" srcset="' + esc(p.photo.jpgSmall || p.photo.jpg) + " 360w, " + esc(p.photo.jpg) +
+        ' 480w" sizes="(min-width: 900px) 320px, 288px" width="480" height="600" alt="' + esc(p.photo.alt) + '" fetchpriority="high">' +
         "</picture>" +
         (p.photo.caption ? "<figcaption>" + esc(p.photo.caption) + "</figcaption>" : "");
     } else {
@@ -130,13 +131,29 @@
   }
 
   /* ── Skills ───────────────────────────────────────────── */
+  function skillIcon(name) {
+    var icon = skillIcons[name];
+    if (!icon) return "";
+    var style = [];
+    if (icon.light) style.push("--icon-light:" + esc(icon.light));
+    if (icon.dark) style.push("--icon-dark:" + esc(icon.dark));
+    var styleAttr = style.length ? ' style="' + style.join(";") + '"' : "";
+    if (icon.d) {
+      return '<svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"' + styleAttr + ' fill="currentColor"><path d="' + esc(icon.d) + '"/></svg>';
+    }
+    if (icon.stroke) {
+      return '<svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"' + styleAttr + ' fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + esc(icon.stroke) + '"/></svg>';
+    }
+    return "";
+  }
+
   var skills = $("#skill-groups");
   if (skills) {
     skills.innerHTML = (data.skills || [])
       .map(function (g) {
         return (
           '<div class="skill-group"><dt>' + esc(g.group) + "</dt><dd><ul>" +
-          g.items.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
+          g.items.map(function (s) { return "<li>" + skillIcon(s) + "<span>" + esc(s) + "</span></li>"; }).join("") +
           "</ul></dd></div>"
         );
       })

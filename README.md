@@ -19,6 +19,7 @@ Plain HTML, CSS and JavaScript, with **no framework and no dependencies**:
 ├── index.html               Page structure, metadata, navigation
 ├── assets/
 │   ├── js/content.js        ← YOUR CONTENT: name, bio, links, projects, skills, CV
+│   ├── js/icons.js          Skill icons (Simple Icons, CC0); add an entry to give a new skill an icon
 │   ├── js/main.js           Renders content, mobile menu, theme toggle, copy email
 │   ├── css/styles.css       All styles; colours are CSS variables at the top
 │   ├── img/                 Profile photo (jpg + webp), favicon, social preview image
@@ -48,7 +49,7 @@ Open `assets/js/content.js`. Each part is commented.
 - **Links:** `links.email`, `links.linkedin`, `links.github`, `links.resume`. Set any of them to `""` to hide it everywhere.
 - **Projects:** each entry has `show`, `name`, `context`, `status`, `summary`, `built` (your own contributions), `tags` and `links` (`source`, `demo`, `demoLabel`, `demoNote`). Set `show: false` to hide a project without deleting it.
 - **Skills, education, experience, achievements, certifications, languages:** simple lists.
-- **Photo:** replace the files in `assets/img/` (keep a 4:5 ratio, about 720×900). Delete `profile.photo.jpg` to fall back to an initials placeholder.
+- **Photo:** replace the JPG and WebP files in `assets/img/` with 4:5 images (480×600 and 360×450). Clear `profile.photo.jpg` in `content.js` to fall back to an initials placeholder.
 - **Colours:** change the variables at the top of `assets/css/styles.css`. The light theme is in `:root`, the dark theme in `[data-theme="dark"]` and the media query below it.
 - **Resume:** put a public CV at `assets/docs/your-cv.pdf` and set `links.resume: "assets/docs/your-cv.pdf"`. The build copies `assets/docs/` automatically. Leave out your phone number and street address in the public version.
 
