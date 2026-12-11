@@ -33,7 +33,7 @@ for (const pr of data.projects || []) {
   if (!pr.summary) errors.push(`${where} has no summary`);
   if (!pr.built?.length) warnings.push(`${where} has no "What I did" items`);
   for (const [k, u] of Object.entries(pr.links || {})) {
-    if (k === "demoNote" || k === "demoLabel" || !u) continue;
+    if (k === "demoNote" || k === "demoLabel" || k === "sourceLabel" || !u) continue;
     if (!/^https:\/\//.test(u)) errors.push(`${where} ${k} link should start with https:// (${u})`);
     urls.add(u);
   }

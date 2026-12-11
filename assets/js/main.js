@@ -98,7 +98,10 @@
           linkHtml.push(extLink(l.demo, l.demoLabel || "Live demo", (l.demoLabel || "Live demo") + " of " + pr.name, "btn btn-small btn-primary"));
         }
         if (l.source) {
-          linkHtml.push(extLink(l.source, "View source", "Source code for " + pr.name + " on GitHub", "btn btn-small btn-secondary"));
+          linkHtml.push(extLink(l.source, l.sourceLabel || "View source", (l.sourceLabel || "Source code") + " for " + pr.name + " on GitHub", "btn btn-small btn-secondary"));
+        }
+        if (l.adminSource) {
+          linkHtml.push(extLink(l.adminSource, "Admin dashboard source", "Admin dashboard source for " + pr.name + " on GitHub", "btn btn-small btn-secondary"));
         }
         return (
           '<li class="project">' +

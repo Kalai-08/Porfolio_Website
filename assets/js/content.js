@@ -65,6 +65,8 @@ window.PORTFOLIO = {
    * built:     what YOU did. Keep it to your own contributions.
    * links.demo: only add URLs you have checked yourself.
  * links.demoLabel: optional button text instead of "Live demo".
+ * links.sourceLabel: optional button text instead of "View source".
+ * links.adminSource: optional second repository (admin dashboard).
    */
   projects: [
     {
@@ -85,6 +87,30 @@ window.PORTFOLIO = {
         source: "https://github.com/Kalai-08/secure-ml-platform",
         demo: "https://secure-ml-platform-1.onrender.com",
         demoNote: "Free hosting: the first load can take up to a minute.",
+      },
+    },
+    {
+      show: true,
+      name: "Mora Exams platform",
+      context: "Volunteer team, live examination platform",
+      status: "",
+      summary:
+        "An educational examination platform with a public site for exam resources and results, an administration dashboard and a backend. I have contributed to all three.",
+      built: [
+        "Website: published 2026 science and mathematics papers, download links and instructions in multiple languages, released examination results, and fixed result-page access and Tamil font rendering.",
+        "Admin dashboard: built and refined coordinator management, user registration and approval, and marks verification.",
+        "Fixed live defects including stream mismapping, crashes on missing data, double submissions and logout issues.",
+        "Worked on the backend APIs and databases behind the website and dashboard (private repository).",
+        "Supported deployments to Vercel and Netlify.",
+      ],
+      tags: ["TypeScript", "React", "Astro", "Svelte", "Vite", "Tailwind CSS", "Vercel", "Netlify"],
+      links: {
+        source: "https://github.com/moraexams/website",
+        sourceLabel: "Website source",
+        adminSource: "https://github.com/moraexams/admin-frontend",
+        demo: "https://moraexams.org",
+        demoLabel: "Live site",
+        demoNote: "",
       },
     },
     {
@@ -175,20 +201,10 @@ window.PORTFOLIO = {
       tags: ["C"],
       links: { source: "https://github.com/Kalai-08/Pintos", demo: "", demoNote: "" },
     },
-    {
-      show: false,
-      name: "Mora Exams website",
-      context: "Contribution to a forked repository",
-      status: "",
-      summary: "The landing website for Mora Exams, built with Astro.",
-      built: ["[ADD WHAT YOU CHANGED OR BUILT]"],
-      tags: ["Astro"],
-      links: { source: "https://github.com/Kalai-08/website", demo: "https://moraexams.org", demoNote: "" },
-    },
   ],
 
   skills: [
-    { group: "Programming languages", items: ["Python", "Java", "C", "C++", "Go"] },
+    { group: "Programming languages", items: ["Python", "Java", "C", "C++", "Go", "TypeScript"] },
     {
       group: "Web technologies",
       items: ["React.js", "Next.js", "Node.js", "Express.js", "FastAPI", "JavaScript", "HTML", "Tailwind CSS", "Astro"],
@@ -227,8 +243,8 @@ window.PORTFOLIO = {
       url: "https://moraexams.org",
       dates: "",
       details: [
-        "Coordinated technical tasks during university examination-related activities.",
-        "Assisted with troubleshooting and system handling.",
+        "Maintained the public website and administration dashboard, and worked on the backend and databases.",
+        "Released exam resources and results, and fixed production issues during examination periods.",
         "Collaborated with team members under time-sensitive conditions.",
       ],
     },
